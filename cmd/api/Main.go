@@ -4,20 +4,15 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/go-chi/chi/v5"
+	"github.com/Ipnu22Aris33/lms-go/internal/app"
 )
 
 func main() {
-	router := chi.NewRouter();
-
-	router.Get("/health", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte("OK"))
-	})
+	application := app.New()
 
 	server := &http.Server{
-		Addr: ":8080",
-		Handler: router,
+		Addr:    ":8080",
+		Handler: application.Handler,
 	}
 
 	log.Println("Starting server on :8080")

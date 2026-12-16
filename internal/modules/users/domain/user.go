@@ -1,7 +1,13 @@
 package domain
 
+import "time"
+
 type User struct {
-	ID    string `json:"id"`
-	Name  string `json:"name"`
-	Email string `json:"email"`
+	ID        string
+	Name      string
+	Email     string
+	Password  string
+	Status    string
+	CreatedAt time.Time
+	UpdatedAt time.Time
 }

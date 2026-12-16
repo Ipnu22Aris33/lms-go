@@ -11,7 +11,6 @@ import (
 
 func main() {
 	application := app.New()
-
 	cfg, err := config.Load()
 
 	if err != nil {
@@ -19,13 +18,15 @@ func main() {
 	}
 
 	db, err := database.Connect(cfg.DatabaseURL)
+	
 	if err != nil {
 		log.Fatal("Database connection failed: ", err)
 	}
 
 	defer db.Close()
-	log.Println("Database connected successfully")
 	
+	log.Println("Database connected successfully")
+
 	server := &http.Server{
 		Addr:    ":" + cfg.AppPort,
 		Handler: application.Handler,

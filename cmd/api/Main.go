@@ -6,6 +6,7 @@ import (
 
 	"github.com/Ipnu22Aris33/lms-go/internal/app"
 	"github.com/Ipnu22Aris33/lms-go/internal/config"
+	"github.com/Ipnu22Aris33/lms-go/internal/database"
 )
 
 func main() {
@@ -16,6 +17,15 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	db, err := database.Connect(cfg.DatabaseURL)
+	if err != nil {
+		log.Fatal("Database connection failed: ", err)
+	}
+
+	defer db.Close()
+	log.Println("Database connected successfully")
+	
 	server := &http.Server{
 		Addr:    ":" + cfg.AppPort,
 		Handler: application.Handler,

@@ -2,8 +2,10 @@ package postgres
 
 import (
 	"context"
+	"errors"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/Ipnu22Aris33/lms-go/internal/modules/user/domain"
 )
@@ -19,7 +21,7 @@ func NewPermissionRepository(db *pgxpool.Pool) *PermissionRepository {
 func (r *PermissionRepository) Create(ctx context.Context, permission *domain.Permission) error {
 	query := `INSERT INTO permissions (resource, action, description) VALUES ($1, $2, $3) RETURNING id, created_at, updated_at`
 
-	return r.db.QueryRow(
+	err := r.db.QueryRow(
 		ctx,
 		query,
 		permission.Resource,
@@ -30,4 +32,21 @@ func (r *PermissionRepository) Create(ctx context.Context, permission *domain.Pe
 		&permission.CreatedAt,
 		&permission.UpdatedAt,
 	)
+
+ if err != nil {
+        var pgErr *pgconn.PgError
+
+        if errors.As(err, &pgErr) {
+            switch pgErr.Code {
+            case "23505":
+                return errors.New("permission already exists")
+            case "23503":
+                return errors.New("related data not found")
+            }
+        }
+
+        return err
+    }
+
+    return nil
 }

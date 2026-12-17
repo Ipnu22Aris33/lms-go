@@ -26,9 +26,11 @@ func (s *PermissionService) Create(ctx context.Context, req dto.CreatePermission
 		return nil, err
 	}
 
+
 	return &dto.PermissionResponse{
-		ID:       permission.ID,
-		Resource: string(permission.Resource),
-		Action:   string(permission.Action),
+		ID:          permission.ID,
+		Resource:    string(permission.Resource),
+		Action:      string(permission.Action),
+		Description: permission.Description,
 	}, nil
 }

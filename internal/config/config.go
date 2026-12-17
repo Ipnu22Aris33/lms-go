@@ -8,8 +8,8 @@ import (
 )
 
 type Config struct {
-	AppEnv  string
-	AppPort string
+	AppEnv      string
+	AppPort     string
 	DatabaseURL string
 }
 
@@ -17,8 +17,8 @@ func Load() (*Config, error) {
 	_ = godotenv.Load()
 
 	cfg := &Config{
-		AppEnv: os.Getenv("APP_ENV"),
-		AppPort: os.Getenv("APP_PORT"),
+		AppEnv:      os.Getenv("APP_ENV"),
+		AppPort:     os.Getenv("APP_PORT"),
 		DatabaseURL: os.Getenv("DATABASE_URL"),
 	}
 

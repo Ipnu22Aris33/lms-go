@@ -22,6 +22,9 @@ test:
 tidy:
 	go mod tidy
 
+format:
+	go fmt ./...
+
 # Database migrations
 migrate-create:
 	$(if $(name),,$(error name is requied, example: make migrate-create name=create_users))

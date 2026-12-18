@@ -1,6 +1,9 @@
 package main
 
 import (
+	"encoding/json"
+	"net/http"
+
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -20,6 +23,15 @@ func NewRouter(db *pgxpool.Pool) *chi.Mux {
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Route("/permissions", func(r chi.Router) {
 			r.Post("/", permissionHdl.Create)
+		})
+		r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "Application/json")
+			w.WriteHeader(http.StatusOK)
+
+			json.NewEncoder(w).Encode(map[string]string{
+				"status":  "healthy",
+				"message": "API is running",
+			})
 		})
 	})
 

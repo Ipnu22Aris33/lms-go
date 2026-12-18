@@ -4,11 +4,11 @@ import "context"
 
 type UserRepository interface {
 	Create(ctx context.Context, user *User) error
-	FindById(ctx context.Context, id string) (*User, error)
-	FindByEmail(ctx context.Context, email string) (*User, error)
-	FindAll(ctx context.Context) (*User, error)
-	Update(ctx context.Context, user *User) error
-	Delete(ctx context.Context, id string) error
+	// FindById(ctx context.Context, id string) (*User, error)
+	// FindByEmail(ctx context.Context, email string) (*User, error)
+	// FindAll(ctx context.Context) (*User, error)
+	// Update(ctx context.Context, user *User) error
+	// Delete(ctx context.Context, id string) error
 }
 
 type RoleRepository interface {
@@ -25,4 +25,10 @@ type PermissionRepository interface {
 	// FindAll(ctx context.Context) (*Permission, error)
 	// Update(ctx context.Context, permission *Permission) error
 	// Delete(ctx context.Context, id string) error
+}
+
+type RolePermissionRepository interface {
+	assign(ctx context.Context, roleID string, permissionsIDs []string) error
+	remove(ctx context.Context, roleID string, permissionsIDs []string) error
+	findByRoleID(ctx context.Context, roleID string) ([]Permission, error)
 }

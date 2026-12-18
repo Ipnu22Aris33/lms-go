@@ -16,4 +16,4 @@ CREATE TABLE permissions (
 );
 
 -- +goose Down
-SELECT 'down SQL query';
+DROP TABLE permissions;

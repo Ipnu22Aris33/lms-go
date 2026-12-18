@@ -6,6 +6,7 @@ import (
 
 	"github.com/Ipnu22Aris33/lms-go/internal/modules/user/dto"
 	"github.com/Ipnu22Aris33/lms-go/internal/modules/user/service"
+	response "github.com/Ipnu22Aris33/lms-go/internal/shared/http"
 )
 
 type PermissionHandler struct {
@@ -22,18 +23,15 @@ func (h *PermissionHandler) Create(w http.ResponseWriter, r *http.Request) {
 	var req dto.CreatePermissionRequest
 
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		response.Error(w, http.StatusBadRequest, "Invalid Request Body")
 		return
 	}
 
 	permission, err := h.service.Create(r.Context(), req)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		response.Error(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusCreated)
-
-	json.NewEncoder(w).Encode(permission)
+	response.JSON(w, http.StatusCreated, permission)
 }

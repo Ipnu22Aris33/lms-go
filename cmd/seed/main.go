@@ -50,20 +50,14 @@ func seedRole(ctx context.Context, db *pgxpool.Pool) {
 }
 
 func seedUser(ctx context.Context, db *pgxpool.Pool, cfg *config.Config) error {
-	hashedPassword, err := bcrypt.GenerateFromPassword(
-		[]byte(cfg.SeedAdminPassword),
-		bcrypt.DefaultCost,
-	)
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(cfg.SeedAdminPassword), bcrypt.DefaultCost)
 	if err != nil {
 		return err
 	}
 
 	var roleID string
 
-	err = db.QueryRow(ctx,
-		`SELECT id FROM roles WHERE code = $1 AND deleted_at IS NULL`,
-		cfg.SeedAdminRole,
-	).Scan(&roleID)
+	err = db.QueryRow(ctx, `SELECT id FROM roles WHERE code = $1 AND deleted_at IS NULL`, cfg.SeedAdminRole).Scan(&roleID)
 	if err != nil {
 		return err
 	}

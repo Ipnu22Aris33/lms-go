@@ -31,5 +31,5 @@ func (h *PermissionHandler) Create(w http.ResponseWriter, r *http.Request) {
 		response.HTTPResError(w, err)
 	}
 
-	response.HTTPResJSON(w, http.StatusCreated, permission)
+	response.HTTPResSuccess(w, http.StatusCreated, "",permission)
 }

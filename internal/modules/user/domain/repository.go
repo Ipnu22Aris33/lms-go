@@ -3,12 +3,18 @@ package domain
 import "context"
 
 type UserRepository interface {
-	Create(ctx context.Context, user *User) error
-	// FindById(ctx context.Context, id string) (*User, error)
-	// FindByEmail(ctx context.Context, email string) (*User, error)
-	// FindAll(ctx context.Context) (*User, error)
-	// Update(ctx context.Context, user *User) error
-	// Delete(ctx context.Context, id string) error
+	FindByID(ctx context.Context, id string) (*User, error)
+	FindByEmail(ctx context.Context, email string) (*User, error)
+}
+
+type CredentialRepository interface {
+	FindByUserID(ctx context.Context, userID string) (*Credential, error)
+	Create(ctx context.Context, credential *Credential) error
+}
+
+type OAuthAccountRepository interface {
+	FindByProvider(ctx context.Context, provider, providerUserID string) (*OAuthAccount, error)
+	Create(ctx context.Context, account *OAuthAccount) error
 }
 
 type RoleRepository interface {

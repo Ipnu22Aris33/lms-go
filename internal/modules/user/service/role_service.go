@@ -22,7 +22,7 @@ func (r *RoleService) FindByID(ctx context.Context, id string) (*dto.RoleRespons
 		return nil, err
 	}
 
-	response := &dto.RoleResponse{
+	result := &dto.RoleResponse{
 		ID:          role.ID,
 		Code:        role.Code,
 		Description: role.Description,
@@ -30,7 +30,7 @@ func (r *RoleService) FindByID(ctx context.Context, id string) (*dto.RoleRespons
 		UpdatedAt:   role.UpdatedAt,
 	}
 
-	return response, nil
+	return result, nil
 }
 
 func (r *RoleService) FindByCode(ctx context.Context, code string) (*dto.RoleResponse, error) {
@@ -40,7 +40,7 @@ func (r *RoleService) FindByCode(ctx context.Context, code string) (*dto.RoleRes
 		return nil, err
 	}
 
-	response := &dto.RoleResponse{
+	result := &dto.RoleResponse{
 		ID:          role.ID,
 		Code:        role.Code,
 		Description: role.Description,
@@ -48,7 +48,7 @@ func (r *RoleService) FindByCode(ctx context.Context, code string) (*dto.RoleRes
 		UpdatedAt:   role.UpdatedAt,
 	}
 
-	return response, nil
+	return result, nil
 }
 
 func (r *RoleService) FindAll(ctx context.Context) ([]dto.RoleResponse, error) {
@@ -58,10 +58,10 @@ func (r *RoleService) FindAll(ctx context.Context) ([]dto.RoleResponse, error) {
 		return nil, err
 	}
 
-	response := make([]dto.RoleResponse, 0, len(roles))
+	result := make([]dto.RoleResponse, 0, len(roles))
 
 	for _, role := range roles {
-		response = append(response, dto.RoleResponse{
+		result = append(result, dto.RoleResponse{
 			ID:          role.ID,
 			Code:        role.Code,
 			Description: role.Description,
@@ -70,5 +70,5 @@ func (r *RoleService) FindAll(ctx context.Context) ([]dto.RoleResponse, error) {
 		})
 	}
 
-	return response, nil
+	return result, nil
 }

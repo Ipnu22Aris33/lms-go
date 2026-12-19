@@ -23,14 +23,12 @@ func (h *PermissionHandler) Create(w http.ResponseWriter, r *http.Request) {
 	var req dto.CreatePermissionRequest
 
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		response.HTTPResError(w, http.StatusBadRequest, "Invalid Request Body")
-		return
+		response.HTTPResError(w, err)
 	}
 
 	permission, err := h.service.Create(r.Context(), req)
 	if err != nil {
-		response.HTTPResError(w, http.StatusInternalServerError, err.Error())
-		return
+		response.HTTPResError(w, err)
 	}
 
 	response.HTTPResJSON(w, http.StatusCreated, permission)

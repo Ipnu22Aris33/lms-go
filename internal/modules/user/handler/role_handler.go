@@ -22,7 +22,8 @@ func (h *RoleHandler) FindByID(w http.ResponseWriter, r *http.Request) {
 	role, err := h.service.FindByID(r.Context(), id)
 
 	if err != nil {
-		response.HTTPResError(w, http.StatusInternalServerError, err.Error())
+		response.HTTPResError(w, err)
+		return
 	}
 
 	response.HTTPResJSON(w, http.StatusOK, role)
@@ -34,7 +35,8 @@ func (h *RoleHandler) FindByCode(w http.ResponseWriter, r *http.Request) {
 	role, err := h.service.FindByCode(r.Context(), id)
 
 	if err != nil {
-		response.HTTPResError(w, http.StatusInternalServerError, err.Error())
+		response.HTTPResError(w, err)
+		return
 	}
 
 	response.HTTPResJSON(w, http.StatusOK, role)
@@ -44,7 +46,8 @@ func (h *RoleHandler) FindAll(w http.ResponseWriter, r *http.Request) {
 	roles, err := h.service.FindAll(r.Context())
 
 	if err != nil {
-		response.HTTPResError(w, http.StatusInternalServerError, err.Error())
+		response.HTTPResError(w, err)
+		return
 	}
 
 	response.HTTPResJSON(w, http.StatusOK, roles)

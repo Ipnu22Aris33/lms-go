@@ -14,26 +14,23 @@ func HandlePostgresError(err error) error {
 	}
 
 	if errors.Is(err, pgx.ErrNoRows) {
-		return fmt.Errorf("Data not found: %w", err)
+		return fmt.Errorf("%w: %v", ErrNotFound, err)
 	}
-	var pgErr *pgconn.PgError
 
+	var pgErr *pgconn.PgError
 	if !errors.As(err, &pgErr) {
 		return err
 	}
 
 	switch pgErr.Code {
 	case "23505":
-		return fmt.Errorf("data already exist: %w", err)
+		return fmt.Errorf("%w: %v", ErrAlreadyExists, err)
 	case "23503":
-		return fmt.Errorf("related data not found: %w", err)
-	case "23502":
-		return fmt.Errorf("required field is missing: %w", err)
-	case "23514":
-		return fmt.Errorf("constraint violation: %w", err)
+		return fmt.Errorf("%w: %v", ErrRelatedData, err)
+	case "23502", "23514":
+		return fmt.Errorf("%w: %v", ErrInvalidInput, err)
 	default:
 		return err
-
 	}
 }
 

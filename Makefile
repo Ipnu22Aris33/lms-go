@@ -25,6 +25,9 @@ tidy:
 format:
 	go fmt ./...
 
+seed:
+	go run ./cmd/seed
+
 # Database migrations
 migrate-create:
 	$(if $(name),,$(error name is requied, example: make migrate-create name=create_users))

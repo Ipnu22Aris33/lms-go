@@ -20,6 +20,10 @@ func NewRouter(db *pgxpool.Pool) *chi.Mux {
 	permissionSvc := service.NewPermissionService(permissionRepo)
 	permissionHdl := handler.NewPermissionHandler(permissionSvc)
 
+	roleRepo := repo.NewRoleRepo(db)
+	roleSvc := service.NewRoleService(roleRepo)
+	roleHdl := handler.NewRoleHandler(roleSvc)
+
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Route("/permissions", func(r chi.Router) {
 			r.Post("/", permissionHdl.Create)
@@ -32,6 +36,9 @@ func NewRouter(db *pgxpool.Pool) *chi.Mux {
 				"status":  "healthy",
 				"message": "API is running",
 			})
+		})
+		r.Route("/roles", func (r chi.Router){
+			r.Get("/", roleHdl.FindAll)
 		})
 	})
 

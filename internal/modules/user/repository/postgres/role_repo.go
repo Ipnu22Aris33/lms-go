@@ -77,7 +77,7 @@ func (r *RoleRepo) FindAll(ctx context.Context) ([]domain.Role, error) {
 		return nil, shared.HandlePostgresError(err)
 	}
 
-	return shared.CollectRows(rows, func(row pgx.CollectableRow) (domain.Role, error) {
+	return shared.PostgresCollectRows(rows, func(row pgx.CollectableRow) (domain.Role, error) {
 		var role domain.Role
 
 		err := row.Scan(

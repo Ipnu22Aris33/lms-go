@@ -37,7 +37,7 @@ func HandlePostgresError(err error) error {
 	}
 }
 
-func CollectRows[T any](rows pgx.Rows, scan func(pgx.CollectableRow) (T, error)) ([]T, error) {
+func PostgresCollectRows[T any](rows pgx.Rows, scan func(pgx.CollectableRow) (T, error)) ([]T, error) {
 	defer rows.Close()
 
 	data := make([]T, 0)

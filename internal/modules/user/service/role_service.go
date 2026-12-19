@@ -52,7 +52,7 @@ func (r *RoleService) FindByCode(ctx context.Context, code string) (*dto.RoleRes
 }
 
 func (r *RoleService) FindAll(ctx context.Context) ([]dto.RoleResponse, error) {
-	roles, err := r.FindAll(ctx)
+	roles, err := r.repo.FindAll(ctx)
 
 	if err != nil {
 		return nil, err

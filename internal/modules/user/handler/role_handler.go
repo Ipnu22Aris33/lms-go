@@ -31,7 +31,7 @@ func (h *RoleHandler) FindByID(w http.ResponseWriter, r *http.Request) {
 func (h *RoleHandler) FindByCode(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "code")
 
-	role, err := h.service.FindByID(r.Context(), id)
+	role, err := h.service.FindByCode(r.Context(), id)
 
 	if err != nil {
 		response.HTTPResError(w, http.StatusInternalServerError, err.Error())

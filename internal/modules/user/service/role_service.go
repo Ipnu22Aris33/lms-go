@@ -16,7 +16,7 @@ func NewRoleService(repo domain.RoleRepository) *RoleService {
 }
 
 func (r *RoleService) FindByID(ctx context.Context, id string) (*dto.RoleResponse, error) {
-	role, err := r.FindByID(ctx, id)
+	role, err := r.repo.FindByID(ctx, id)
 
 	if err != nil {
 		return nil, err
@@ -34,7 +34,7 @@ func (r *RoleService) FindByID(ctx context.Context, id string) (*dto.RoleRespons
 }
 
 func (r *RoleService) FindByCode(ctx context.Context, code string) (*dto.RoleResponse, error) {
-	role, err := r.FindByID(ctx, code)
+	role, err := r.repo.FindByCode(ctx, code)
 
 	if err != nil {
 		return nil, err

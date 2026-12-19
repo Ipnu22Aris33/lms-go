@@ -77,7 +77,7 @@ func seedUser(ctx context.Context, db *pgxpool.Pool, cfg *config.Config) error {
 	_, err = db.Exec(
 		ctx,
 		query,
-		cfg.SeeAdminName,
+		cfg.SeedAdminName,
 		cfg.SeedAdminEmail,
 		string(hashedPassword),
 		roleID,

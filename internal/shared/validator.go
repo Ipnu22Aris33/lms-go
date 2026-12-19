@@ -7,6 +7,10 @@ import (
 	"github.com/go-playground/validator"
 )
 
+/*
+ValidatinErros convert a validator error into a map of field names to readable error message.
+It returns an empty map if err is not a validation error
+*/
 func ValidationErrors(err error) map[string]string {
 	result := make(map[string]string)
 

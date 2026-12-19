@@ -26,7 +26,10 @@ func (h *RoleHandler) FindByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response.HTTPResSuccess(w, http.StatusOK, "Successfully fetched role", role)
+	response.HTTPResSuccess(w, http.StatusOK, response.SuccessResponse{
+		Message: "Successfully fetched role",
+		Data:    role,
+	})
 }
 
 func (h *RoleHandler) FindByCode(w http.ResponseWriter, r *http.Request) {
@@ -39,7 +42,10 @@ func (h *RoleHandler) FindByCode(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response.HTTPResSuccess(w, http.StatusOK, "Successfully fetched role", role)
+	response.HTTPResSuccess(w, http.StatusOK, response.SuccessResponse{
+		Message: "Successfully fetched role",
+		Data:    role,
+	})
 }
 
 func (h *RoleHandler) FindAll(w http.ResponseWriter, r *http.Request) {
@@ -50,5 +56,11 @@ func (h *RoleHandler) FindAll(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response.HTTPResSuccess(w, http.StatusOK, "Successfully fetched roles", roles)
+	response.HTTPResSuccess(w, http.StatusOK, response.SuccessResponse{
+		Message: "Successfully fetched roles",
+		Data:    roles,
+		Meta: response.ResponseMeta{
+			Total: len(roles),
+		},
+	})
 }

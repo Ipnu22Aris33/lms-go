@@ -6,18 +6,18 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/Ipnu22Aris33/lms-go/internal/modules/user/domain"
-	"github.com/Ipnu22Aris33/lms-go/internal/shared/postgres"
+	"github.com/Ipnu22Aris33/lms-go/internal/shared"
 )
 
-type PermissionRepository struct{ db *pgxpool.Pool }
+type PermissionRepo struct{ db *pgxpool.Pool }
 
-var _ domain.PermissionRepository = (*PermissionRepository)(nil)
+var _ domain.PermissionRepository = (*PermissionRepo)(nil)
 
-func NewPermissionRepository(db *pgxpool.Pool) *PermissionRepository {
-	return &PermissionRepository{db: db}
+func NewPermissionRepo(db *pgxpool.Pool) *PermissionRepo {
+	return &PermissionRepo{db: db}
 }
 
-func (r *PermissionRepository) Create(ctx context.Context, permission *domain.Permission) error {
+func (r *PermissionRepo) Create(ctx context.Context, permission *domain.Permission) error {
 	query := `
 		INSERT INTO permissions (resource, action, description)
 	 	VALUES
@@ -38,7 +38,7 @@ func (r *PermissionRepository) Create(ctx context.Context, permission *domain.Pe
 	)
 
 	if err != nil {
-		return postgres.HandlePostgresError(err)
+		return shared.HandlePostgresError(err)
 	}
 
 	return nil

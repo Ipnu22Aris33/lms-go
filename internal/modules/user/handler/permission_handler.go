@@ -6,7 +6,7 @@ import (
 
 	"github.com/Ipnu22Aris33/lms-go/internal/modules/user/dto"
 	"github.com/Ipnu22Aris33/lms-go/internal/modules/user/service"
-	response "github.com/Ipnu22Aris33/lms-go/internal/shared/http"
+	response "github.com/Ipnu22Aris33/lms-go/internal/shared"
 )
 
 type PermissionHandler struct {

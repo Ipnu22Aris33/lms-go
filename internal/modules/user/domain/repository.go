@@ -12,11 +12,9 @@ type UserRepository interface {
 }
 
 type RoleRepository interface {
-	Create(ctx context.Context, role *Role) error
-	FindById(ctx context.Context, id string) (*Role, error)
-	FindAll(ctx context.Context) (*Role, error)
-	Update(ctx context.Context, role *Role) error
-	Delete(ctx context.Context, id string) error
+	FindByID(ctx context.Context, id string) (*Role, error)
+	FindByCode(ctx context.Context, code string) (*Role, error)
+	FindAll(ctx context.Context) ([]Role, error)
 }
 
 type PermissionRepository interface {
